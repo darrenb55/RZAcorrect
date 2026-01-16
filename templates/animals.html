@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RZA Zoo - Animals</title>
+  <link rel="stylesheet" href="../static/styles.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+      <img src="../static/rzaLogo.png" alt="RZA Logo" />
+      <h1>RZA Zoo</h1>
+    </div>
+
+    <div class="nav-links">
+      <a href="{{ url_for('home_page') }}">Home</a>
+      <a href="{{ url_for('register_page') }}">Register</a>
+      <a href="{{ url_for('accounts') }}">Account</a>
+      {% if logged_in %}
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login_page') }}">Login</a>
+      {% endif %}
+      <a href="{{ url_for('tickets') }}">Zoo Tickets</a>
+      <a href="{{ url_for('roomBooking') }}">Room Booking</a>
+      <a href="{{ url_for('educationalVisits') }}">Educational Visits</a>
+    </div>
+  </nav>
+
+  <div class="content">
+    <img src="../static/lion.jpg" alt="Animals at the zoo" class="zoo-image" />
+
+    <section class="about-section">
+      <h2>Meet Our Animals</h2>
+      <p>
+        RZA Zoo is home to a diverse collection of animals from all around the world.
+        Each species has its own story, unique behaviours, and important role in our ecosystem.
+        Explore some of our most popular animals below.
+      </p>
+
+      <!-- African Savannah -->
+      <div class="animal-category">
+        <h3>African Savannah Animals</h3>
+
+        <div class="animal">
+          <h4>🦁 Lion</h4>
+          <p>
+            Known as the king of the jungle, lions live in groups called prides.
+            They are powerful predators and spend up to 20 hours a day resting.
+          </p>
+        </div>
+
+        <div class="animal">
+          <h4>🦒 Giraffe</h4>
+          <p>
+            The tallest land animals on Earth, giraffes use their long necks to feed on
+            treetops and communicate using vibrations humans can't hear.
+          </p>
+        </div>
+
+        <div class="animal">
+          <h4>🦓 Zebra</h4>
+          <p>
+            Every zebra has a unique stripe pattern — like a fingerprint.
+            Their stripes help them confuse predators and stay safe in herds.
+          </p>
+        </div>
+      </div>
+
+      <!-- Rainforest Animals -->
+      <div class="animal-category">
+        <h3>Tropical Rainforest Animals</h3>
+
+        <div class="animal">
+          <h4>🐒 Capuchin Monkey</h4>
+          <p>
+            Highly intelligent and social, capuchins live in groups and use tools to find food.
+            They communicate through calls, gestures, and facial expressions.
+          </p>
+        </div>
+
+        <div class="animal">
+          <h4>🦜 Scarlet Macaw</h4>
+          <p>
+            These colourful parrots are excellent flyers and can mimic human speech.
+            They play a key role in spreading rainforest seeds.
+          </p>
+        </div>
+
+        <div class="animal">
+          <h4>🐍 Green Anaconda</h4>
+          <p>
+            One of the largest snakes in the world, anacondas are strong swimmers
+            and use their powerful bodies to constrict prey.
+          </p>
+        </div>
+      </div>
+
+      <!-- Arctic Animals -->
+      <div class="animal-category">
+        <h3>Arctic Zone Animals</h3>
+
+        <div class="animal">
+          <h4>🐧 Penguin</h4>
+          <p>
+            Penguins may not fly, but they are incredible swimmers, reaching speeds of 15 mph.
+            They use teamwork to stay warm during the coldest winters.
+          </p>
+        </div>
+
+        <div class="animal">
+          <h4>🐻‍❄️ Polar Bear</h4>
+          <p>
+            Polar bears are the largest carnivores on land.
+            Their thick fur and fat layers help them survive freezing temperatures.
+          </p>
+        </div>
+      </div>
+
+      <!-- Petting Farm -->
+      <div class="animal-category">
+        <h3>Petting Farm Animals</h3>
+
+        <div class="animal">
+          <h4>🐐 Goat</h4>
+          <p>
+            Curious and friendly, goats love to climb and explore.
+            They play a big part in teaching children about farm life.
+          </p>
+        </div>
+
+        <div class="animal">
+          <h4>🦙 Alpaca</h4>
+          <p>
+            Known for their soft fur and calm nature, alpacas are gentle animals often kept in herds.
+            They hum to communicate with each other.
+          </p>
+        </div>
+      </div>
+
+      <p class="tagline">
+        🌍 From the icy Arctic to the warm Savannah — discover the wonders of wildlife at RZA Zoo.
+      </p>
+
+    </section>
+
+  </div>
+</body>
+</html>

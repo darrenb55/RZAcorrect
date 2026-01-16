@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticket Bookings - RZA Zoo</title>
+  <link rel="stylesheet" href="../static/styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">
+      <img src="../static/rzaLogo.png" alt="RZA Logo" />
+      <h1>RZA Zoo</h1>
+    </div>
+
+<div class="nav-links">
+  <a href="{{ url_for('home_page') }}">Home</a>
+  <a href="{{ url_for('register_page') }}">Register</a>
+  <a href="{{ url_for('accounts') }}">Account</a>
+  {% if logged_in %}
+    <a href="{{ url_for('logout') }}">Logout</a>
+  {% else %}
+    <a href="{{ url_for('login_page') }}">Login</a>
+  {% endif %}
+
+  <a href="{{ url_for('tickets') }}">Zoo Tickets</a>
+  <a href="{{ url_for('roomBooking') }}">Room Booking</a>
+</div>
+  </nav>
+
+  <!-- Main Ticket Booking Section -->
+  <main class="ticket-section">
+    <h2>Book Your Zoo Tickets</h2>
+
+    <div class="ticket-container">
+      <!-- Ticket image -->
+      <div class="ticket-image">
+        <img src="../static/tickets.jpg" alt="Zoo Tickets" />
+      </div>
+
+          <!-- Ticket booking form -->
+    <form action="/tickets" class="ticket-form" method="POST">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="fullName" required />
+
+      <label for="booking-date">Visit Date:</label>
+      <input type="date" id="booking-date" name="bookingDate" required />
+
+      <label for="adults">Number of Adults(£10):</label>
+      <input type="number" id="adults" name="numberOfAdults" min="0" max="10" required oninput="calculateTotal()" />
+
+      <label for="children">Number of Children(£5):</label>
+      <input type="number" id="children" name="numberOfChildren" min="0" max="10" required oninput="calculateTotal()" />
+        <p id="priceDisplay"><strong>Total Price:</strong>£0</p>
+      <button type="submit" onclick="goToSuccess()">Book Zoo Tickets Only</button>
+      <a href="#"><button type="button">Book Tickets and Room</button></a>
+    </form>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 RZA Zoo. All Rights Reserved.</p>
+  </footer>
+  </footer>
+
+  <!-- 🎯 SCRIPT ADDED AT THE END -->
+  <script>
+    const adultPrice = 10;   // Price per adult
+    const childPrice = 5;    // Price per child
+
+    function calculateTotal() {
+      const adults = Number(document.getElementById("adults").value);
+      const children = Number(document.getElementById("children").value);
+
+      const total = (adults * adultPrice) + (children * childPrice);
+      document.getElementById("priceDisplay").innerHTML = "<strong>Total Price:</strong> £" + total;
+    }
+    function goToSuccess() {
+  const name = document.getElementById("name").value;
+  const date = document.getElementById("booking-date").value;
+  const adults = document.getElementById("adults").value;
+  const children = document.getElementById("children").value;
+
+  const total = (adults * 10) + (children * 5);
+
+  const url = `ticketSuccess.html?name=${name}&date=${date}&adults=${adults}&children=${children}&total=${total}`;
+  window.location.href = url;
+}
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Success - RZA Zoo</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #bde8c0;
+      margin: 0;
+      padding: 0;
+      color: #1e3c24;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #54b776;
+      padding: 1rem 2rem;
+      color: black;
+      font-weight: 600;
+    }
+
+    nav .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    nav .logo img {
+      height: 50px;
+      width: 50px;
+    }
+
+    nav .logo h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: black;
+      font-weight: 500;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      transition: background 0.3s;
+      margin-left: 1rem;
+    }
+
+    nav a:hover {
+      background-color: #4a8a42;
+      color: white;
+    }
+
+    .success-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .success-card {
+      background-color: #d7f0d4;
+      padding: 3rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .success-card h2 {
+      color: #1e3c24;
+      margin-bottom: 1rem;
+    }
+
+    .success-card p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .success-card a {
+      display: inline-block;
+      text-decoration: none;
+      background-color: #54b776;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .success-card a:hover {
+      background-color: #4a8a42;
+    }
+
+    footer {
+      background-color: #54b776;
+      color: black;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    /* Responsive */
+    @media(max-width: 600px) {
+      .success-card {
+        padding: 2rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">
+      <img src="{{ url_for('static', filename='rzaLogo.png') }}" alt="RZA Logo">
+      <h1>RZA Zoo</h1>
+    </div>
+<div class="nav-links">
+  <a href="{{ url_for('home_page') }}">Home</a>
+  <a href="{{ url_for('register_page') }}">Register</a>
+  <a href="{{ url_for('accounts') }}">Account</a>
+  {% if logged_in %}
+    <a href="{{ url_for('logout') }}">Logout</a>
+  {% else %}
+    <a href="{{ url_for('login_page') }}">Login</a>
+  {% endif %}
+
+  <a href="{{ url_for('tickets') }}">Zoo Tickets</a>
+  <a href="{{ url_for('roomBooking') }}">Room Booking</a>
+  <a href="{{ url_for('educationalVisits') }}">Educational Visits</a>
+ <a href="{{ url_for('animals') }}">Animals</a>
+</div>
+
+  </nav>
+  <!-- Success Message -->
+  <div class="success-container">
+    <div class="success-card">
+      <h2>🎉 Room Booked Successfully!</h2>
+      <p>Thank you for booking a stay with RZA Zoo. We have saved your booking details, and we can’t wait to welcome you!</p>
+      <a href="{{ url_for('home_page') }}">Return to Home</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 RZA Zoo. All Rights Reserved.
+  </footer>
+
+</body>
+</html>

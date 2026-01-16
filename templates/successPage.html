@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Confirmed - RZA Zoo</title>
+  <link rel="stylesheet" href="../static/styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">
+      <img src="../static/rzaLogo.png" alt="RZA Logo" />
+      <h1>RZA Zoo</h1>
+    </div>
+
+    <div class="nav-links">
+      <a href="{{ url_for('home_page') }}">Home</a>
+      <a href="{{ url_for('register_page') }}">Register</a>
+      <a href="{{ url_for('accounts') }}">Account</a>
+      {% if logged_in %}
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login_page') }}">Login</a>
+      {% endif %}
+      <a href="{{ url_for('tickets') }}">Zoo Tickets</a>
+        <a href="{{ url_for('roomBooking') }}">Room Booking </a>
+    </div>
+  </nav>
+
+  <!-- Main Success Message -->
+  <main class="ticket-section">
+    <h2>🎉 Booking Successful!</h2>
+
+    <div class="ticket-container success-box">
+      <p>Thank you, <strong>{{ fullName }}</strong>! Your zoo visit has been booked.</p>
+
+      <p>
+        <strong>Date of Visit:</strong> {{ bookingDate }} <br>
+        <strong>Adults:</strong> {{ numberOfAdults }} <br>
+        <strong>Children:</strong> {{ numberOfChildren }} <br>
+        <strong>Total Paid:</strong> £{{ totalPrice }}
+      </p>
+
+      <p class="success-message">
+        A confirmation email has been sent with your ticket details.<br>
+        We look forward to welcoming you to the zoo! 🐾
+      </p>
+
+      <a href="{{ url_for('home_page') }}">
+        <button class="primary-btn">Return to Home</button>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 RZA Zoo. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>

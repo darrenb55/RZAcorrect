@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background-color: #c0f0d4; color: #000000; min-height: 100vh; }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      background: linear-gradient(90deg, #a4e9c1, #59da97, #4ed08e, #43c785);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 3rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo { display: flex; align-items: center; gap: 15px; }
+    .logo img { height: 60px; width: 60px; }
+    .logo h1 { font-size: 2rem; font-weight: 700; color: #000; }
+
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a {
+      text-decoration: none; font-size: 1.1rem; font-weight: 700;
+      padding: .5rem .8rem; border-radius: 6px; color: #000; transition: .3s;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,.4); transform: scale(1.05); }
+
+    /* CENTER FORM */
+    .register-content {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 4rem;
+      padding-bottom: 3rem;
+    }
+
+    .register-box {
+      background: #fff;
+      margin-top: 2.5rem;
+      padding: 3rem 2rem;
+      width: 400px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .register-box h2 { margin-bottom: 22px; color: #43c785; }
+
+    .register-box input {
+      width: 100%; padding: 12px; margin: 10px 0;
+      border: 1px solid #000; border-radius: 6px;
+    }
+
+    .register-box button {
+      width: 100%; padding: 12px; margin-top: 15px;
+      background: #43c785; border: none; border-radius: 8px;
+      color: #000; font-weight: 700; cursor: pointer; transition: .3s;
+    }
+    .register-box button:hover { background: #59da97; transform: scale(1.04); }
+
+    .register-box p { margin-top: 15px; }
+    .register-box a { color:#43c785; font-weight:700; text-decoration:none; }
+    .register-box a:hover { text-decoration: underline; }
+
+    .error { color: #d00000; font-size: .85rem; text-align: left; margin-top:-5px; margin-bottom:5px; }
+    .pw-rules { font-size:.85rem; text-align:left; margin-top:5px; }
+    .pw-rules span.bad { color:#d00000; }
+    .pw-rules span.good { color:green; }
+
+    @media (max-width: 700px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .logo h1 { font-size: 1.5rem; }
+      .register-box { width: 90%; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <img src="../static/rzaLogo.png" alt="RZA Logo" />
+    <h1>Register</h1>
+  </div>
+
+<div class="nav-links">
+  <a href="{{ url_for('home_page') }}">Home</a>
+  <a href="{{ url_for('register_page') }}">Register</a>
+  <a href="{{ url_for('accounts') }}">Account</a>
+  {% if logged_in %}
+    <a href="{{ url_for('logout') }}">Logout</a>
+  {% else %}
+    <a href="{{ url_for('login_page') }}">Login</a>
+  {% endif %}
+
+  <a href="{{ url_for('tickets') }}">Zoo Tickets</a>
+  <a href="{{ url_for('roomBooking') }}">Room Booking</a>
+  <a href="{{ url_for('educationalVisits') }}">Educational Visits</a>
+ <a href="{{ url_for('animals') }}">Animals</a>
+</div>
+
+</nav>
+
+<div class="register-content">
+  <div class="register-box">
+    <h2>Create Your Account</h2>
+
+    <form action="/register" method="POST" id="registerForm">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required>
+      <div id="userError" class="error"></div>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+
+      <div class="pw-rules">
+        <span id="r1" class="bad">• 8+ characters</span><br>
+        <span id="r2" class="bad">• 1 uppercase letter</span><br>
+        <span id="r3" class="bad">• 1 lowercase letter</span><br>
+        <span id="r4" class="bad">• 1 number</span><br>
+        <span id="r5" class="bad">• 1 special character</span>
+      </div>
+
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" id="confirmPassword" required>
+      <div id="confirmError" class="error"></div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+      <div id="emailError" class="error"></div>
+
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" name="dateOfBirth" required>
+
+      <button id="submitBtn" type="submit" disabled>Register</button>
+      <p>Already have an account? <a href="/login">Login here</a></p>
+    </form>
+  </div>
+</div>
+
+<script>
+  const password = document.getElementById("password");
+  const confirmPassword = document.getElementById("confirmPassword");
+  const email = document.getElementById("email");
+  const username = document.getElementById("username");
+  const submitBtn = document.getElementById("submitBtn");
+
+  const r1 = document.getElementById("r1");
+  const r2 = document.getElementById("r2");
+  const r3 = document.getElementById("r3");
+  const r4 = document.getElementById("r4");
+  const r5 = document.getElementById("r5");
+
+  function validate() {
+    let valid = true;
+    const val = password.value;
+
+    const checks = [
+      [/.{8,}/, r1],
+      [/[A-Z]/, r2],
+      [/[a-z]/, r3],
+      [/[0-9]/, r4],
+      [/[^A-Za-z0-9]/, r5]
+    ];
+
+    checks.forEach(([regex, span]) => {
+      if (regex.test(val)) span.className = "good";
+      else { span.className = "bad"; valid = false; }
+    });
+
+    if (confirmPassword.value && confirmPassword.value !== val) {
+      document.getElementById("confirmError").innerText = "Passwords do not match";
+      valid = false;
+    } else document.getElementById("confirmError").innerText = "";
+
+    if (!email.value.includes("@")) {
+      document.getElementById("emailError").innerText = "Invalid email";
+      valid = false;
+    } else document.getElementById("emailError").innerText = "";
+
+    submitBtn.disabled = !valid;
+  }
+
+  password.addEventListener("input", validate);
+  confirmPassword.addEventListener("input", validate);
+  email.addEventListener("input", validate);
+  username.addEventListener("input", validate);
+</script>
+
+</body>
+</html>

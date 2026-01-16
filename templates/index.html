@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RZA Zoo</title>
+  <link rel="stylesheet" href="../static/styles.css" />
+</head>
+<body>
+
+  <nav>
+    <!-- Logo section -->
+
+    <div class="logo">
+      <!-- Replace with your actual logo file -->
+      <img src="../static/rzaLogo.png" alt="RZA Logo" />
+      <h1>RZA Zoo</h1>
+    </div>
+
+    <!-- Navigation links -->
+<div class="nav-links">
+  <a href="{{ url_for('home_page') }}">Home</a>
+  <a href="{{ url_for('register_page') }}">Register</a>
+  <a href="{{ url_for('accounts') }}">Account</a>
+  {% if logged_in %}
+    <a href="{{ url_for('logout') }}">Logout</a>
+  {% else %}
+    <a href="{{ url_for('login_page') }}">Login</a>
+  {% endif %}
+
+  <a href="{{ url_for('tickets') }}">Zoo Tickets</a>
+  <a href="{{ url_for('roomBooking') }}">Room Booking</a>
+  <a href="{{ url_for('educationalVisits') }}">Educational Visits</a>
+ <a href="{{ url_for('animals') }}">Animals</a>
+</div>
+
+  </nav>
+<div class="content">
+    <img src="../static/background.jpg" alt="Beautiful view of the zoo" class="zoo-image" />
+
+    <section class="about-us">
+<section class="about-section">
+  <h2>About RZA Zoo</h2>
+  <p>
+    Founded by <strong>RZA</strong>, a passionate advocate for wildlife and cultural heritage,
+    RZA Zoo was created to connect people with the beauty and balance of nature.
+    Every exhibit celebrates the incredible diversity of life, inspiring visitors
+	    to care for the world’s most extraordinary creatures.
+  </p>
+
+  <div class="animal-showcase">
+    <h3>Our Animals</h3>
+    <p>
+      Take a journey across continents — from the golden plains of the
+      <strong>African Savannah</strong> where lions, zebras, and giraffes roam,
+      to the lush <strong>Tropical Rainforest</strong> filled with monkeys, parrots, and snakes.
+    </p>
+    <p>
+      Visit the cool <strong>Arctic Zone</strong> to see penguins and polar bears,
+      or stop by our peaceful <strong>Petting Farm</strong> where friendly goats and alpacas await.
+    </p>
+
+    <p class="tagline">
+      🐾 Experience the wild. Learn from nature. Protect the future.
+    </p>
+  </div>
+</section>
+
+    </section>
+
+</div>
+</body>
+</html>

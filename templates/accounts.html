@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Account - RZA Zoo</title>
+
+  <style>
+    /* Use same color scheme as index */
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #bde8c0; /* light green pastel */
+      margin: 0;
+      padding: 0;
+      color: #1e3c24; /* dark green text */
+    }
+
+    /* Header replaced by nav styling similar to index */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #54b776; /* medium green */
+      padding: 1rem 2rem;
+      color: black;
+      font-weight: 600;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo img {
+      height: 50px;
+      width: 50px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: black;
+      font-weight: 500;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    .nav-links a:hover {
+      background-color: #4a8a42; /* darker green on hover */
+      color: white;
+    }
+
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      max-width: 1000px;
+      margin: 2rem auto;
+      gap: 2rem;
+      padding: 1rem;
+    }
+
+    .profile-photo {
+      flex: 1;
+      min-width: 200px;
+      max-width: 280px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgb(0 0 0 / 0.15);
+    }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      max-height: 350px;
+    }
+
+    .profile-info {
+      flex: 1.5;
+      min-width: 250px;
+      background-color: #d7f0d4; /* lighter green */
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: inset 0 0 10px #4a8a42;
+    }
+
+    .bookings-section {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    .bookings-section h3 {
+      border-bottom: 3px solid #54b776;
+      padding-bottom: 0.4rem;
+      margin-top: 2rem;
+      font-size: 1.5rem;
+    }
+
+    .booking-card {
+      background-color: #d7f0d4;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .booking-card div p {
+      margin: 0.3rem 0;
+    }
+
+    /* Buttons now match the index page style and color scheme */
+    .booking-card button {
+      background-color: #54b776; /* medium green, same as nav */
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .booking-card button:hover {
+      background-color: #4a8a42; /* darker green hover */
+    }
+
+    .zoo-image {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      main {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .profile-photo {
+        max-width: 90%;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+      <img src="{{ url_for('static', filename='rzaLogo.png') }}" alt="RZA Logo" />
+      <h1>RZA Zoo</h1>
+    </div>
+
+    <div class="nav-links">
+      <a href="{{ url_for('home_page') }}">Home</a>
+      <a href="{{ url_for('register_page') }}">Register</a>
+      <a href="{{ url_for('accounts') }}">Account</a>
+      {% if logged_in %}
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login_page') }}">Login</a>
+      {% endif %}
+      <a href="{{ url_for('tickets') }}">Zoo Tickets</a>
+      <a href="{{ url_for('roomBooking') }}">Room Booking</a>
+      <a href="{{ url_for('educationalVisits') }}">Educational Visits</a>
+      <a href="{{ url_for('animals') }}">Animals</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="profile-photo">
+      <img src="{{ url_for('static', filename='profilePic.jpg') }}" alt="Profile Photo" />
+    </div>
+
+    <div class="profile-info">
+      <h2>Welcome, {{ user.username }}</h2>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>Date of Birth:</strong> {{ user.dateOfBirth.strftime('%B %d, %Y') }}</p>
+    </div>
+  </main>
+
+  <div class="bookings-section">
+
+    <!-- Zoo Tickets -->
+    <h3>Your Zoo Tickets</h3>
+
+    {% if zoo_tickets %}
+      {% for ticket in zoo_tickets %}
+        <div class="booking-card">
+          <div>
+            <p><strong>Name:</strong> {{ ticket.fullName }}</p>
+            <p><strong>Visit Date:</strong> {{ ticket.visitDate.strftime('%Y-%m-%d') }}</p>
+            <p><strong>Adults:</strong> {{ ticket.numberOfAdults }}</p>
+            <p><strong>Children:</strong> {{ ticket.numberOfChildren }}</p>
+          </div>
+
+          <form action="{{ url_for('cancel_zoo_booking', booking_id=ticket.zooBookingID) }}" method="POST">
+            <button>Cancel Booking</button>
+          </form>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No zoo tickets booked yet.</p>
+    {% endif %}
+
+    <!-- Hotel Bookings -->
+    <h3>Your Hotel Bookings</h3>
+
+    {% if hotel_bookings %}
+      {% for booking in hotel_bookings %}
+        <div class="booking-card">
+          <div>
+            <p><strong>Name:</strong> {{ booking.fullName }}</p>
+            <p><strong>Check-In:</strong> {{ booking.checkInDate }}</p>
+            <p><strong>Check-Out:</strong> {{ booking.checkOutDate }}</p>
+            <p><strong>Room Type:</strong> {{ booking.roomType }}</p>
+            <p><strong>Guests:</strong> {{ booking.numberOfGuests }}</p>
+          </div>
+
+          <form action="{{ url_for('cancel_hotel_booking', booking_id=booking.hotelBookingID) }}" method="POST">
+            <button>Cancel Booking</button>
+          </form>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No hotel bookings yet.</p>
+    {% endif %}
+
+  </div>
+
+  <div class="content">
+    <img src="{{ url_for('static', filename='background.jpg') }}" class="zoo-image" />
+  </div>
+
+</body>
+</html>
